@@ -25,6 +25,7 @@ RUN install -d /etc/ssh/ssh_config.d && printf '%s\n' \
     > /etc/ssh/ssh_config.d/99-tailscale.conf
 
 COPY start.sh /opt/hermes/railway-start.sh
-RUN chmod +x /opt/hermes/railway-start.sh
+COPY hermes_range_sender.py /opt/hermes/hermes_range_sender.py
+RUN chmod +x /opt/hermes/railway-start.sh /opt/hermes/hermes_range_sender.py
 
 CMD ["/opt/hermes/railway-start.sh"]
