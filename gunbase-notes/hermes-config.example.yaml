@@ -1,0 +1,11 @@
+mcp_servers:
+  gunbase_notes:
+    command: /opt/gunbase-node/bin/node
+    args: [/opt/gunbase-notes/stdio.mjs]
+    env:
+      GUNBASE_ORIGIN: https://gunbase.lovable.app
+      GUNBASE_HERMES_NOTES_SECRET: '${GUNBASE_HERMES_NOTES_SECRET}'
+    tools:
+      include: [gunbase_notes_list, gunbase_notes_get, gunbase_notes_create, gunbase_notes_update]
+      resources: false
+      prompts: false
