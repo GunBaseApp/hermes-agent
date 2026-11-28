@@ -1,7 +1,7 @@
 FROM tailscale/tailscale:stable AS tailscale
 
 FROM node:22-bookworm-slim AS gunbase-node
-FROM oven/bun:1.3 AS gunbase-build
+FROM oven/bun:1.4 AS gunbase-build
 WORKDIR /build
 COPY gunbase-notes/package.json gunbase-notes/bun.lock gunbase-notes/bunfig.toml ./
 RUN bun install --frozen-lockfile --production
