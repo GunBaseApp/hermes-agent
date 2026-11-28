@@ -1,0 +1,13 @@
+{
+  "name": "gunbase-hermes-notes-stdio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node stdio.mjs",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "3.25.76"
+  }
+}
