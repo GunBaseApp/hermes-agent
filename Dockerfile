@@ -1,5 +1,12 @@
 FROM tailscale/tailscale:stable AS tailscale
 
+FROM node:22-bookworm-slim AS gunbase-node
+FROM oven/bun:1.4 AS gunbase-build
+WORKDIR /build
+COPY gunbase-notes/package.json gunbase-notes/bun.lock gunbase-notes/bunfig.toml ./
+RUN bun install --frozen-lockfile --production
+COPY gunbase-notes/client.mjs gunbase-notes/server.mjs gunbase-notes/stdio.mjs ./
+
 FROM nousresearch/hermes-agent:v2026.9.24
 
 COPY --from=tailscale /usr/local/bin/tailscale /usr/local/bin/tailscale
@@ -28,5 +35,10 @@ COPY start.sh /opt/hermes/railway-start.sh
 COPY hermes_range_sender.py /opt/hermes/hermes_range_sender.py
 COPY hermes_collection_sender.py /opt/hermes/hermes_collection_sender.py
 RUN chmod +x /opt/hermes/railway-start.sh /opt/hermes/hermes_range_sender.py /opt/hermes/hermes_collection_sender.py
+
+COPY --from=gunbase-node /usr/local/bin/node /opt/gunbase-node/bin/node
+COPY --from=gunbase-build /build /opt/gunbase-notes
+RUN /opt/gunbase-node/bin/node --check /opt/gunbase-notes/stdio.mjs && \
+    cd /opt/gunbase-notes && /opt/gunbase-node/bin/node --input-type=module -e 'await import("./server.mjs")'
 
 CMD ["/opt/hermes/railway-start.sh"]
