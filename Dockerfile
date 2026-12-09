@@ -7,7 +7,7 @@ COPY gunbase-notes/package.json gunbase-notes/bun.lock gunbase-notes/bunfig.toml
 RUN bun install --frozen-lockfile --production
 COPY gunbase-notes/client.mjs gunbase-notes/server.mjs gunbase-notes/stdio.mjs ./
 
-FROM nousresearch/hermes-agent:v2026.9.24
+FROM nousresearch/hermes-agent:v0.23.1
 
 COPY --from=tailscale /usr/local/bin/tailscale /usr/local/bin/tailscale
 COPY --from=tailscale /usr/local/bin/tailscaled /usr/local/bin/tailscaled
